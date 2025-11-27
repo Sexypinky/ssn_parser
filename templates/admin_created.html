@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Администратор создан</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #dbeafe;
+      --secondary-color: #10b981;
+      --secondary-dark: #059669;
+      --secondary-light: #d1fae5;
+      --danger-color: #ef4444;
+      --danger-dark: #dc2626;
+      --danger-light: #fee2e2;
+      --success-color: #10b981;
+      --success-dark: #059669;
+      --success-light: #d1fae5;
+      --bg-color: #f8fafc;
+      --card-bg: white;
+      --text-color: #333;
+      --text-light: #6b7280;
+      --border-color: #d1d5db;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+    }
+    
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+    
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--primary-color);
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+    
+    .logo i {
+      margin-right: 0.5rem;
+    }
+    
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+    }
+    
+    .nav-link {
+      text-decoration: none;
+      color: var(--text-color);
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      transition: all 0.2s;
+    }
+    
+    .nav-link:hover {
+      background-color: var(--primary-light);
+      color: var(--primary-color);
+    }
+    
+    .nav-link.active {
+      background-color: var(--primary-color);
+      color: white;
+    }
+    
+    .card {
+      background-color: var(--card-bg);
+      border-radius: 1rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+    
+    .card-title {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      color: var(--success-color);
+      display: flex;
+      align-items: center;
+    }
+    
+    .card-title i {
+      margin-right: 0.5rem;
+    }
+    
+    .success-message {
+      background-color: var(--success-light);
+      border-radius: 0.5rem;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+    
+    .success-icon {
+      font-size: 4rem;
+      color: var(--success-color);
+      margin-bottom: 1rem;
+    }
+    
+    .credentials-box {
+      background-color: #f8fafc;
+      border: 1px dashed var(--border-color);
+      border-radius: 0.5rem;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    
+    .credential-group {
+      margin-bottom: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    .credential-group:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    
+    .credential-label {
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+      color: var(--text-color);
+    }
+    
+    .credential-value {
+      padding: 0.75rem;
+      background-color: white;
+      border: 1px solid var(--border-color);
+      border-radius: 0.25rem;
+      font-family: monospace;
+      font-size: 1rem;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    
+    .copy-btn {
+      padding: 0.25rem 0.5rem;
+      background-color: var(--primary-light);
+      color: var(--primary-color);
+      border: none;
+      border-radius: 0.25rem;
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: all 0.2s;
+    }
+    
+    .copy-btn:hover {
+      background-color: var(--primary-color);
+      color: white;
+    }
+    
+    .warning-text {
+      color: #d97706;
+      font-weight: 500;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1rem;
+      border: none;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.15s ease-in-out;
+    }
+    
+    .btn-primary {
+      background-color: var(--primary-color);
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+    }
+    
+    .btn-success {
+      background-color: var(--success-color);
+      color: white;
+    }
+    
+    .btn-success:hover {
+      background-color: var(--success-dark);
+    }
+    
+    .btn-block {
+      display: block;
+      width: 100%;
+      text-align: center;
+    }
+    
+    .footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 1rem;
+      color: var(--text-light);
+      border-top: 1px solid var(--border-color);
+      font-size: 0.9rem;
+    }
+    
+    .tooltip {
+      position: absolute;
+      top: -40px;
+      right: 0;
+      background-color: var(--success-color);
+      color: white;
+      padding: 0.5rem;
+      border-radius: 0.25rem;
+      font-size: 0.8rem;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    
+    .tooltip::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      right: 10px;
+      border-width: 5px;
+      border-style: solid;
+      border-color: var(--success-color) transparent transparent transparent;
+    }
+    
+    .show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <a href="/" class="logo">
+        <i class="fas fa-shield-alt"></i> Админ-панель
+      </a>
+      
+      <div class="nav-links">
+        <a href="/" class="nav-link">
+          <i class="fas fa-search"></i> Поиск
+        </a>
+        <a href="/admin/" class="nav-link">
+          <i class="fas fa-tachometer-alt"></i> Панель
+        </a>
+        <a href="/admin/users" class="nav-link">
+          <i class="fas fa-users"></i> Администраторы
+        </a>
+        <a href="/logout" class="nav-link">
+          <i class="fas fa-sign-out-alt"></i> Выход
+        </a>
+      </div>
+    </header>
+    
+    <div class="card">
+      <div class="success-message">
+        <div class="success-icon">
+          <i class="fas fa-check-circle"></i>
+        </div>
+        <h2 class="card-title" style="justify-content: center;">
+          <i class="fas fa-user-plus"></i> Администратор успешно создан
+        </h2>
+        <p>Новый администратор был успешно создан в системе. Пожалуйста, сохраните учетные данные в надежном месте.</p>
+      </div>
+      
+      <div class="warning-text">
+        <i class="fas fa-exclamation-triangle"></i> ВНИМАНИЕ: Эти учетные данные будут показаны только один раз!
+      </div>
+      
+      <div class="credentials-box">
+        <div class="credential-group">
+          <div class="credential-label">Никнейм</div>
+          <div class="credential-value">
+            <span>{{.Nickname}}</span>
+            <button class="copy-btn" onclick="copyToClipboard('{{.Nickname}}', this)">
+              <i class="fas fa-copy"></i> Копировать
+            </button>
+            <span class="tooltip">Скопировано!</span>
+          </div>
+        </div>
+        
+        <div class="credential-group">
+          <div class="credential-label">Имя пользователя</div>
+          <div class="credential-value">
+            <span>{{.Username}}</span>
+            <button class="copy-btn" onclick="copyToClipboard('{{.Username}}', this)">
+              <i class="fas fa-copy"></i> Копировать
+            </button>
+            <span class="tooltip">Скопировано!</span>
+          </div>
+        </div>
+        
+        <div class="credential-group">
+          <div class="credential-label">Пароль</div>
+          <div class="credential-value">
+            <span>{{.Password}}</span>
+            <button class="copy-btn" onclick="copyToClipboard('{{.Password}}', this)">
+              <i class="fas fa-copy"></i> Копировать
+            </button>
+            <span class="tooltip">Скопировано!</span>
+          </div>
+        </div>
+      </div>
+      
+      <a href="/admin/users" class="btn btn-success btn-block">
+        <i class="fas fa-users"></i> Вернуться к списку администраторов
+      </a>
+    </div>
+    
+    <footer class="footer">
+      &copy; 2025 Система поиска пользователей | Админ-панель | Версия 2.0
+    </footer>
+  </div>
+  
+  <script>
+    function copyToClipboard(text, button) {
+      // Создаем временный элемент textarea
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      document.body.appendChild(textarea);
+      
+      // Выделяем и копируем текст
+      textarea.select();
+      document.execCommand('copy');
+      
+      // Удаляем временный элемент
+      document.body.removeChild(textarea);
+      
+      // Показываем уведомление о копировании
+      const tooltip = button.nextElementSibling;
+      tooltip.classList.add('show');
+      
+      // Скрываем уведомление через 2 секунды
+      setTimeout(() => {
+        tooltip.classList.remove('show');
+      }, 2000);
+    }
+  </script>
+</body>
+</html>

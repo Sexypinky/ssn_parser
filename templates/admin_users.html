@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Управление администраторами</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #dbeafe;
+      --secondary-color: #10b981;
+      --secondary-dark: #059669;
+      --secondary-light: #d1fae5;
+      --danger-color: #ef4444;
+      --danger-dark: #dc2626;
+      --danger-light: #fee2e2;
+      --warning-color: #f59e0b;
+      --warning-dark: #d97706;
+      --warning-light: #fef3c7;
+      --success-color: #10b981;
+      --success-dark: #059669;
+      --bg-color: #f8fafc;
+      --card-bg: white;
+      --text-color: #333;
+      --text-light: #6b7280;
+      --border-color: #d1d5db;
+      --table-header-bg: #f3f4f6;
+      --table-row-hover: #f9fafb;
+      --table-row-alt: #f8fafc;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+    
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--primary-color);
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+    
+    .logo i {
+      margin-right: 0.5rem;
+    }
+    
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+    }
+    
+    .nav-link {
+      text-decoration: none;
+      color: var(--text-color);
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      transition: all 0.2s;
+    }
+    
+    .nav-link:hover {
+      background-color: var(--primary-light);
+      color: var(--primary-color);
+    }
+    
+    .nav-link.active {
+      background-color: var(--primary-color);
+      color: white;
+    }
+    
+    .card {
+      background-color: var(--card-bg);
+      border-radius: 1rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      overflow-x: auto;
+    }
+    
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    
+    .card-title {
+      font-size: 1.5rem;
+      color: var(--primary-color);
+      display: flex;
+      align-items: center;
+    }
+    
+    .card-title i {
+      margin-right: 0.5rem;
+    }
+    
+    .btn {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.15s ease-in-out;
+    }
+    
+    .btn-primary {
+      background-color: var(--primary-color);
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+    }
+    
+    .btn-success {
+      background-color: var(--success-color);
+      color: white;
+    }
+    
+    .btn-success:hover {
+      background-color: var(--success-dark);
+    }
+    
+    .btn-warning {
+      background-color: var(--warning-color);
+      color: white;
+    }
+    
+    .btn-warning:hover {
+      background-color: var(--warning-dark);
+    }
+    
+    .btn-danger {
+      background-color: var(--danger-color);
+      color: white;
+    }
+    
+    .btn-danger:hover {
+      background-color: var(--danger-dark);
+    }
+    
+    .btn-sm {
+      padding: 0.25rem 0.5rem;
+      font-size: 0.8rem;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+    
+    th, td {
+      padding: 0.75rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    th {
+      background-color: var(--table-header-bg);
+      font-weight: 600;
+    }
+    
+    tr:nth-child(even) {
+      background-color: var(--table-row-alt);
+    }
+    
+    tr:hover {
+      background-color: var(--table-row-hover);
+    }
+    
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.5rem;
+      border-radius: 0.25rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    
+    .badge-success {
+      background-color: var(--success-color);
+      color: white;
+    }
+    
+    .badge-danger {
+      background-color: var(--danger-color);
+      color: white;
+    }
+    
+    .badge-warning {
+      background-color: var(--warning-color);
+      color: white;
+    }
+    
+    .badge-primary {
+      background-color: var(--primary-color);
+      color: white;
+    }
+    
+    .actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .empty-state {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-light);
+    }
+    
+    .empty-state i {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      color: var(--text-light);
+    }
+    
+    .footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 1rem;
+      color: var(--text-light);
+      border-top: 1px solid var(--border-color);
+      font-size: 0.9rem;
+    }
+    
+    .avatar {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+      margin-right: 0.5rem;
+    }
+    
+    .user-cell {
+      display: flex;
+      align-items: center;
+    }
+    
+    .timestamp {
+      font-size: 0.8rem;
+      color: var(--text-light);
+    }
+    
+    /* Диалог подтверждения */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .modal {
+      background-color: white;
+      border-radius: 0.5rem;
+      padding: 2rem;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    }
+    
+    .modal-header {
+      margin-bottom: 1rem;
+    }
+    
+    .modal-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-color);
+    }
+    
+    .modal-body {
+      margin-bottom: 1.5rem;
+    }
+    
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <a href="/" class="logo">
+        <i class="fas fa-shield-alt"></i> Админ-панель
+      </a>
+      
+      <div class="nav-links">
+        <a href="/" class="nav-link">
+          <i class="fas fa-search"></i> Поиск
+        </a>
+        <a href="/admin/" class="nav-link">
+          <i class="fas fa-tachometer-alt"></i> Панель
+        </a>
+        <a href="/admin/users" class="nav-link active">
+          <i class="fas fa-users"></i> Администраторы
+        </a>
+        <a href="/logout" class="nav-link">
+          <i class="fas fa-sign-out-alt"></i> Выход
+        </a>
+      </div>
+    </header>
+    
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">
+          <i class="fas fa-users"></i> Управление администраторами
+        </h2>
+        
+        {{if .IsSuperAdmin}}
+        <a href="/admin/add" class="btn btn-primary">
+          <i class="fas fa-plus"></i> Добавить администратора
+        </a>
+        {{end}}
+      </div>
+      
+      {{if .Admins}}
+        <table>
+          <thead>
+            <tr>
+              <th>Пользователь</th>
+              <th>Имя/Никнейм</th>
+              <th>Статус</th>
+              <th>Роль</th>
+              <th>Дата создания</th>
+              {{if .IsSuperAdmin}}
+              <th>Действия</th>
+              {{end}}
+            </tr>
+          </thead>
+          <tbody>
+            {{range .Admins}}
+            <tr>
+              <td class="user-cell">
+                <div class="avatar" style="background-color: #3498db;">
+                  {{slice .Username 0 1 | toUpper}}
+                </div>
+                <span>{{.Username}}</span>
+              </td>
+              <td>{{.Nickname}}</td>
+              <td>
+                {{if .IsActive}}
+                <span class="badge badge-success">Активен</span>
+                {{else}}
+                <span class="badge badge-danger">Заблокирован</span>
+                {{end}}
+              </td>
+              <td>
+                {{if .IsSuperadmin}}
+                <span class="badge badge-primary">Суперадмин</span>
+                {{else}}
+                <span class="badge badge-warning">Админ</span>
+                {{end}}
+              </td>
+              <td>
+                <span class="timestamp">{{formatDate .CreatedAt}}</span>
+              </td>
+              {{if $.IsSuperAdmin}}
+              <td>
+                <div class="actions">
+                  {{if not .IsSuperadmin}}
+                    {{if .IsActive}}
+                    <a href="/admin/toggle?id={{.ID}}&action=deactivate" class="btn btn-warning btn-sm">
+                      <i class="fas fa-ban"></i> Блокировать
+                    </a>
+                    {{else}}
+                    <a href="/admin/toggle?id={{.ID}}&action=activate" class="btn btn-success btn-sm">
+                      <i class="fas fa-check"></i> Активировать
+                    </a>
+                    {{end}}
+                    
+                    {{if and (not .IsSuperadmin) (ne $.CurrentUserID .ID)}}
+                    <a href="#" class="btn btn-danger btn-sm" onclick="showDeleteConfirmation('{{.ID}}', '{{.Username}}'); return false;">
+                      <i class="fas fa-trash"></i> Удалить
+                    </a>
+                    {{end}}
+                  {{else}}
+                    {{if eq $.CurrentUserID .ID}}
+                    <span class="text-light">Это вы</span>
+                    {{else}}
+                    <span class="text-light">Суперадмин</span>
+                    {{end}}
+                  {{end}}
+                </div>
+              </td>
+              {{end}}
+            </tr>
+            {{end}}
+          </tbody>
+        </table>
+      {{else}}
+        <div class="empty-state">
+          <i class="fas fa-users-slash"></i>
+          <h3>Нет администраторов</h3>
+          <p>В системе еще не созданы администраторы.</p>
+          
+          {{if .IsSuperAdmin}}
+          <a href="/admin/add" class="btn btn-primary" style="margin-top: 1rem;">
+            <i class="fas fa-plus"></i> Добавить администратора
+          </a>
+          {{end}}
+        </div>
+      {{end}}
+    </div>
+    
+    <footer class="footer">
+      &copy; 2025 Система поиска пользователей | Админ-панель | Версия 2.0
+    </footer>
+  </div>
+  
+  <!-- Модальное окно подтверждения удаления -->
+  <div class="modal-overlay" id="deleteModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Подтверждение удаления</h3>
+      </div>
+      <div class="modal-body">
+        <p>Вы уверены, что хотите удалить администратора <strong id="deleteUsername"></strong>?</p>
+        <p>Это действие нельзя будет отменить.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" onclick="hideDeleteConfirmation()">Отмена</button>
+        <a href="#" id="confirmDeleteBtn" class="btn btn-danger">Удалить</a>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    function showDeleteConfirmation(id, username) {
+      document.getElementById('deleteUsername').textContent = username;
+      document.getElementById('confirmDeleteBtn').href = '/admin/delete?id=' + id;
+      document.getElementById('deleteModal').style.display = 'flex';
+    }
+    
+    function hideDeleteConfirmation() {
+      document.getElementById('deleteModal').style.display = 'none';
+    }
+    
+    // Закрытие модального окна при клике вне его области
+    window.addEventListener('click', function(event) {
+      const modal = document.getElementById('deleteModal');
+      if (event.target === modal) {
+        hideDeleteConfirmation();
+      }
+    });
+  </script>
+</body>
+</html>

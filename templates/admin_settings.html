@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Настройки системы</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #dbeafe;
+      --secondary-color: #10b981;
+      --secondary-dark: #059669;
+      --secondary-light: #d1fae5;
+      --danger-color: #ef4444;
+      --danger-dark: #dc2626;
+      --danger-light: #fee2e2;
+      --warning-color: #f59e0b;
+      --warning-dark: #d97706;
+      --warning-light: #fef3c7;
+      --success-color: #10b981;
+      --success-dark: #059669;
+      --bg-color: #f8fafc;
+      --card-bg: white;
+      --text-color: #333;
+      --text-light: #6b7280;
+      --border-color: #d1d5db;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+    
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--primary-color);
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+    
+    .logo i {
+      margin-right: 0.5rem;
+    }
+    
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+    }
+    
+    .nav-link {
+      text-decoration: none;
+      color: var(--text-color);
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      transition: all 0.2s;
+    }
+    
+    .nav-link:hover {
+      background-color: var(--primary-light);
+      color: var(--primary-color);
+    }
+    
+    .nav-link.active {
+      background-color: var(--primary-color);
+      color: white;
+    }
+    
+    .card {
+      background-color: var(--card-bg);
+      border-radius: 1rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+    
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    
+    .card-title {
+      font-size: 1.5rem;
+      color: var(--primary-color);
+      display: flex;
+      align-items: center;
+    }
+    
+    .card-title i {
+      margin-right: 0.5rem;
+    }
+    
+    .settings-list {
+      margin-bottom: 2rem;
+    }
+    
+    .setting-item {
+      border: 1px solid var(--border-color);
+      border-radius: 0.5rem;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      background-color: #fff;
+      transition: all 0.2s;
+    }
+    
+    .setting-item:hover {
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+    
+    .setting-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+    }
+    
+    .setting-key {
+      font-weight: 600;
+      color: var(--primary-color);
+    }
+    
+    .setting-description {
+      color: var(--text-light);
+      margin-bottom: 1rem;
+    }
+    
+    .setting-value-display {
+      background-color: var(--bg-color);
+      padding: 0.75rem;
+      border-radius: 0.25rem;
+      margin-bottom: 1rem;
+      font-family: monospace;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .setting-meta {
+      font-size: 0.8rem;
+      color: var(--text-light);
+    }
+    
+    .setting-form {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .form-input {
+      flex: 1;
+      padding: 0.75rem;
+      border: 1px solid var(--border-color);
+      border-radius: 0.25rem;
+      font-size: 1rem;
+      transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    }
+    
+    .form-input:focus {
+      border-color: var(--primary-color);
+      outline: 0;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+    }
+    
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1rem;
+      border: none;
+      border-radius: 0.25rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.15s ease-in-out;
+    }
+    
+    .btn-primary {
+      background-color: var(--primary-color);
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+    }
+    
+    .btn-success {
+      background-color: var(--success-color);
+      color: white;
+    }
+    
+    .btn-success:hover {
+      background-color: var(--success-dark);
+    }
+    
+    .btn-sm {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.8rem;
+    }
+    
+    .footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 1rem;
+      color: var(--text-light);
+      border-top: 1px solid var(--border-color);
+      font-size: 0.9rem;
+    }
+    
+    .section-header {
+      margin: 2rem 0 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-color);
+    }
+    
+    .alert {
+      padding: 1rem;
+      border-radius: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .alert-warning {
+      background-color: var(--warning-light);
+      border-left: 4px solid var(--warning-color);
+      color: var(--warning-dark);
+    }
+    
+    /* Переключатель */
+    .toggle-wrapper {
+      display: flex;
+      align-items: center;
+    }
+    
+    .toggle {
+      position: relative;
+      display: inline-block;
+      width: 60px;
+      height: 34px;
+    }
+    
+    .toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    
+    .toggle-slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: .4s;
+      border-radius: 34px;
+    }
+    
+    .toggle-slider:before {
+      position: absolute;
+      content: "";
+      height: 26px;
+      width: 26px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+    }
+    
+    input:checked + .toggle-slider {
+      background-color: var(--success-color);
+    }
+    
+    input:focus + .toggle-slider {
+      box-shadow: 0 0 1px var(--success-color);
+    }
+    
+    input:checked + .toggle-slider:before {
+      transform: translateX(26px);
+    }
+    
+    .toggle-label {
+      margin-left: 0.75rem;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <a href="/" class="logo">
+        <i class="fas fa-shield-alt"></i> Админ-панель
+      </a>
+      
+      <div class="nav-links">
+        <a href="/" class="nav-link">
+          <i class="fas fa-search"></i> Поиск
+        </a>
+        <a href="/admin/" class="nav-link">
+          <i class="fas fa-tachometer-alt"></i> Панель
+        </a>
+        <a href="/admin/users" class="nav-link">
+          <i class="fas fa-users"></i> Администраторы
+        </a>
+        <a href="/admin/logs" class="nav-link">
+          <i class="fas fa-clipboard-list"></i> Журнал
+        </a>
+        <a href="/admin/settings" class="nav-link active">
+          <i class="fas fa-cog"></i> Настройки
+        </a>
+        <a href="/logout" class="nav-link">
+          <i class="fas fa-sign-out-alt"></i> Выход
+        </a>
+      </div>
+    </header>
+    
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">
+          <i class="fas fa-cog"></i> Настройки системы
+        </h2>
+      </div>
+      
+      <div class="alert alert-warning">
+        <i class="fas fa-exclamation-triangle"></i> Внимание! Изменение некоторых настроек может повлиять на работу системы. Будьте внимательны при внесении изменений.
+      </div>
+      
+      <h3 class="section-header">
+        <i class="fas fa-sliders-h"></i> Общие настройки
+      </h3>
+      
+      <div class="settings-list">
+        {{range .Settings}}
+          <div class="setting-item">
+            <div class="setting-header">
+              <div class="setting-key">{{.Key}}</div>
+              <div class="setting-meta">Последнее обновление: {{formatDate .UpdatedAt}} ({{.UpdatedBy}})</div>
+            </div>
+            
+            <div class="setting-description">{{.Description}}</div>
+            
+            <div class="setting-value-display">
+              {{.Value}}
+            </div>
+            
+            <form action="/admin/settings/update" method="post" class="setting-form">
+              <input type="hidden" name="key" value="{{.Key}}">
+              
+              {{if eq .Key "maintenance_mode" }}
+                <div class="toggle-wrapper">
+                  <label class="toggle">
+                    <input type="checkbox" name="value" value="true" {{if eq .Value "true"}}checked{{end}} onchange="this.form.submit()">
+                    <span class="toggle-slider"></span>
+                  </label>
+                  <span class="toggle-label">Режим обслуживания</span>
+                </div>
+              {{else if eq .Key "allow_export" }}
+                <div class="toggle-wrapper">
+                  <label class="toggle">
+                    <input type="checkbox" name="value" value="true" {{if eq .Value "true"}}checked{{end}} onchange="this.form.submit()">
+                    <span class="toggle-slider"></span>
+                  </label>
+                  <span class="toggle-label">Разрешить экспорт</span>
+                </div>
+              {{else}}
+                <input type="text" name="value" value="{{.Value}}" class="form-input">
+                <button type="submit" class="btn btn-primary">
+                  <i class="fas fa-save"></i> Сохранить
+                </button>
+              {{end}}
+            </form>
+          </div>
+        {{end}}
+      </div>
+      
+      <h3 class="section-header">
+        <i class="fas fa-server"></i> Системная информация
+      </h3>
+      
+      <div class="settings-list">
+        <div class="setting-item">
+          <div class="setting-header">
+            <div class="setting-key">Версия системы</div>
+          </div>
+          
+          <div class="setting-description">Текущая версия системы поиска</div>
+          
+          <div class="setting-value-display">
+            2.0
+          </div>
+        </div>
+        
+        <div class="setting-item">
+          <div class="setting-header">
+            <div class="setting-key">Сервер базы данных</div>
+          </div>
+          
+          <div class="setting-description">Информация о сервере базы данных</div>
+          
+          <div class="setting-value-display">
+            ClickHouse
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <footer class="footer">
+      &copy; 2025 Система поиска пользователей | Админ-панель | Версия 2.0
+    </footer>
+  </div>
+</body>
+</html>

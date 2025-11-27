@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Журнал действий</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #dbeafe;
+      --secondary-color: #10b981;
+      --secondary-dark: #059669;
+      --secondary-light: #d1fae5;
+      --danger-color: #ef4444;
+      --danger-dark: #dc2626;
+      --danger-light: #fee2e2;
+      --warning-color: #f59e0b;
+      --warning-dark: #d97706;
+      --warning-light: #fef3c7;
+      --success-color: #10b981;
+      --success-dark: #059669;
+      --bg-color: #f8fafc;
+      --card-bg: white;
+      --text-color: #333;
+      --text-light: #6b7280;
+      --border-color: #d1d5db;
+      --table-header-bg: #f3f4f6;
+      --table-row-hover: #f9fafb;
+      --table-row-alt: #f8fafc;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+    
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--primary-color);
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+    
+    .logo i {
+      margin-right: 0.5rem;
+    }
+    
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+    }
+    
+    .nav-link {
+      text-decoration: none;
+      color: var(--text-color);
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      transition: all 0.2s;
+    }
+    
+    .nav-link:hover {
+      background-color: var(--primary-light);
+      color: var(--primary-color);
+    }
+    
+    .nav-link.active {
+      background-color: var(--primary-color);
+      color: white;
+    }
+    
+    .card {
+      background-color: var(--card-bg);
+      border-radius: 1rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      overflow-x: auto;
+    }
+    
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    
+    .card-title {
+      font-size: 1.5rem;
+      color: var(--primary-color);
+      display: flex;
+      align-items: center;
+    }
+    
+    .card-title i {
+      margin-right: 0.5rem;
+    }
+    
+    .filter-form {
+      background-color: var(--primary-light);
+      border-radius: 0.5rem;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+    
+    .form-group {
+      margin-bottom: 1rem;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: #4b5563;
+    }
+    
+    .form-input {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid var(--border-color);
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    }
+    
+    .form-input:focus {
+      border-color: var(--primary-color);
+      outline: 0;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+    }
+    
+    .form-select {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid var(--border-color);
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      background-color: white;
+      transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    }
+    
+    .form-select:focus {
+      border-color: var(--primary-color);
+      outline: 0;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+    }
+    
+    .filter-buttons {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 1rem;
+      gap: 1rem;
+    }
+    
+    .btn {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.15s ease-in-out;
+    }
+    
+    .btn-primary {
+      background-color: var(--primary-color);
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+    }
+    
+    .btn-secondary {
+      background-color: #6b7280;
+      color: white;
+    }
+    
+    .btn-secondary:hover {
+      background-color: #4b5563;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+    
+    th, td {
+      padding: 0.75rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    th {
+      background-color: var(--table-header-bg);
+      font-weight: 600;
+    }
+    
+    tr:nth-child(even) {
+      background-color: var(--table-row-alt);
+    }
+    
+    tr:hover {
+      background-color: var(--table-row-hover);
+    }
+    
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.5rem;
+      border-radius: 0.25rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    
+    .badge-primary {
+      background-color: var(--primary-light);
+      color: var(--primary-dark);
+    }
+    
+    .badge-secondary {
+      background-color: var(--secondary-light);
+      color: var(--secondary-dark);
+    }
+    
+    .badge-warning {
+      background-color: var(--warning-light);
+      color: var(--warning-dark);
+    }
+    
+    .badge-danger {
+      background-color: var(--danger-light);
+      color: var(--danger-dark);
+    }
+    
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 1.5rem;
+    }
+    
+    .page-info {
+      margin: 0 1rem;
+      color: var(--text-light);
+    }
+    
+    .page-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.5rem 1rem;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 0.5rem;
+      color: var(--primary-color);
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.15s ease-in-out;
+    }
+    
+    .page-link:hover {
+      background-color: var(--primary-light);
+    }
+    
+    .page-link i {
+      margin-right: 0.25rem;
+    }
+    
+    .page-link.next i {
+      margin-right: 0;
+      margin-left: 0.25rem;
+    }
+    
+    .page-link.disabled {
+      opacity: 0.5;
+      pointer-events: none;
+      cursor: default;
+    }
+    
+    .empty-state {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-light);
+    }
+    
+    .empty-state i {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      color: var(--text-light);
+    }
+    
+    .footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 1rem;
+      color: var(--text-light);
+      border-top: 1px solid var(--border-color);
+      font-size: 0.9rem;
+    }
+    
+    .timestamp {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      white-space: nowrap;
+    }
+    
+    .details-cell {
+      max-width: 300px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    
+    .summary-box {
+      background-color: var(--primary-light);
+      border-radius: 0.5rem;
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .summary-count {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+    
+    .tooltip {
+      position: relative;
+      display: inline-block;
+    }
+    
+    .tooltip .tooltip-text {
+      visibility: hidden;
+      background-color: #333;
+      color: #fff;
+      text-align: center;
+      border-radius: 0.25rem;
+      padding: 0.5rem;
+      position: absolute;
+      z-index: 1;
+      bottom: 125%;
+      left: 50%;
+      transform: translateX(-50%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      white-space: nowrap;
+    }
+    
+    .tooltip:hover .tooltip-text {
+      visibility: visible;
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <a href="/" class="logo">
+        <i class="fas fa-shield-alt"></i> Админ-панель
+      </a>
+      
+      <div class="nav-links">
+        <a href="/" class="nav-link">
+          <i class="fas fa-search"></i> Поиск
+        </a>
+        <a href="/admin/" class="nav-link">
+          <i class="fas fa-tachometer-alt"></i> Панель
+        </a>
+        <a href="/admin/users" class="nav-link">
+          <i class="fas fa-users"></i> Администраторы
+        </a>
+        <a href="/admin/logs" class="nav-link active">
+          <i class="fas fa-clipboard-list"></i> Журнал
+        </a>
+        <a href="/admin/settings" class="nav-link">
+          <i class="fas fa-cog"></i> Настройки
+        </a>
+        <a href="/logout" class="nav-link">
+          <i class="fas fa-sign-out-alt"></i> Выход
+        </a>
+      </div>
+    </header>
+    
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">
+          <i class="fas fa-clipboard-list"></i> Журнал действий
+        </h2>
+      </div>
+      
+      <div class="summary-box">
+        <div>
+          <div class="summary-count">{{.Total}} записей</div>
+          <div>в журнале действий</div>
+        </div>
+      </div>
+      
+      <div class="filter-form">
+        <form action="/admin/logs" method="get">
+          <div class="filter-grid">
+            <div class="form-group">
+              <label for="admin">Администратор</label>
+              <input type="text" id="admin" name="admin" class="form-input" placeholder="Имя администратора" value="{{.FilterAdmin}}">
+            </div>
+            
+            <div class="form-group">
+              <label for="action">Тип действия</label>
+              <select id="action" name="action" class="form-select">
+                <option value="" {{if eq .FilterAction ""}}selected{{end}}>Все действия</option>
+                <option value="login" {{if eq .FilterAction "login"}}selected{{end}}>Вход в систему</option>
+                <option value="view_logs" {{if eq .FilterAction "view_logs"}}selected{{end}}>Просмотр журнала</option>
+                <option value="view_settings" {{if eq .FilterAction "view_settings"}}selected{{end}}>Просмотр настроек</option>
+                <option value="update_setting" {{if eq .FilterAction "update_setting"}}selected{{end}}>Изменение настроек</option>
+                <option value="create_admin" {{if eq .FilterAction "create_admin"}}selected{{end}}>Создание администратора</option>
+                <option value="update_admin" {{if eq .FilterAction "update_admin"}}selected{{end}}>Изменение администратора</option>
+                <option value="delete_admin" {{if eq .FilterAction "delete_admin"}}selected{{end}}>Удаление администратора</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label for="from">Начальная дата</label>
+              <input type="date" id="from" name="from" class="form-input" value="{{.FromDate}}">
+            </div>
+            
+            <div class="form-group">
+              <label for="to">Конечная дата</label>
+              <input type="date" id="to" name="to" class="form-input" value="{{.ToDate}}">
+            </div>
+          </div>
+          
+          <div class="filter-buttons">
+            <button type="reset" class="btn btn-secondary">
+              <i class="fas fa-times"></i> Сбросить
+            </button>
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-filter"></i> Применить фильтры
+            </button>
+          </div>
+        </form>
+      </div>
+      
+      {{if .Logs}}
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Дата и время</th>
+                <th>Администратор</th>
+                <th>Действие</th>
+                <th>Подробности</th>
+                <th>IP-адрес</th>
+              </tr>
+            </thead>
+            <tbody>
+              {{range .Logs}}
+              <tr>
+                <td class="timestamp">{{formatDate .CreatedAt}}</td>
+                <td>{{.AdminUsername}}</td>
+                <td>
+                  {{if eq .ActionType "login"}}
+                    <span class="badge badge-primary">Вход в систему</span>
+                  {{else if eq .ActionType "view_logs"}}
+                    <span class="badge badge-secondary">Просмотр журнала</span>
+                  {{else if eq .ActionType "view_settings"}}
+                    <span class="badge badge-secondary">Просмотр настроек</span>
+                  {{else if eq .ActionType "update_setting"}}
+                    <span class="badge badge-warning">Изменение настроек</span>
+                  {{else if eq .ActionType "create_admin"}}
+                    <span class="badge badge-primary">Создание администратора</span>
+                  {{else if eq .ActionType "update_admin"}}
+                    <span class="badge badge-warning">Изменение администратора</span>
+                  {{else if eq .ActionType "delete_admin"}}
+                    <span class="badge badge-danger">Удаление администратора</span>
+                  {{else}}
+                    <span class="badge badge-secondary">{{.ActionType}}</span>
+                  {{end}}
+                </td>
+                <td class="details-cell" title="{{.ActionDetails}}">{{.ActionDetails}}</td>
+                <td>
+                  <div class="tooltip">
+                    {{.IPAddress}}
+                    <span class="tooltip-text">{{.UserAgent}}</span>
+                  </div>
+                </td>
+              </tr>
+              {{end}}
+            </tbody>
+          </table>
+        </div>
+        
+        <div class="pagination">
+          {{if .HasPrev}}
+            <a href="/admin/logs?page={{.PrevPage}}&admin={{.FilterAdmin}}&action={{.FilterAction}}&from={{.FromDate}}&to={{.ToDate}}" class="page-link">
+              <i class="fas fa-chevron-left"></i> Предыдущая
+            </a>
+          {{else}}
+            <span class="page-link disabled">
+              <i class="fas fa-chevron-left"></i> Предыдущая
+            </span>
+          {{end}}
+          
+          <div class="page-info">
+            Страница {{.Page}} из {{.TotalPages}}
+          </div>
+          
+          {{if .HasNext}}
+            <a href="/admin/logs?page={{.NextPage}}&admin={{.FilterAdmin}}&action={{.FilterAction}}&from={{.FromDate}}&to={{.ToDate}}" class="page-link next">
+              Следующая <i class="fas fa-chevron-right"></i>
+            </a>
+          {{else}}
+            <span class="page-link next disabled">
+              Следующая <i class="fas fa-chevron-right"></i>
+            </span>
+          {{end}}
+        </div>
+      {{else}}
+        <div class="empty-state">
+          <i class="fas fa-clipboard-list"></i>
+          <h3>Нет записей</h3>
+          <p>В журнале действий пока нет записей или они не соответствуют заданным фильтрам.</p>
+        </div>
+      {{end}}
+    </div>
+    
+    <footer class="footer">
+      &copy; 2025 Система поиска пользователей | Админ-панель | Версия 2.0
+    </footer>
+  </div>
+</body>
+</html>

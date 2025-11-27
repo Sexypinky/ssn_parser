@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Поиск записей</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #2563eb;
+      --primary-dark: #1d4ed8;
+      --secondary-color: #10b981;
+      --secondary-dark: #059669;
+      --danger-color: #ef4444;
+      --danger-dark: #dc2626;
+      --bg-color: #f8fafc;
+      --card-bg: white;
+      --text-color: #333;
+      --text-light: #6b7280;
+      --border-color: #d1d5db;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+    
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--primary-color);
+      display: flex;
+      align-items: center;
+    }
+    
+    .logo i {
+      margin-right: 0.5rem;
+    }
+    
+    .user-menu {
+      display: flex;
+      align-items: center;
+    }
+    
+    .user-info {
+      margin-right: 1rem;
+      text-align: right;
+    }
+    
+    .user-name {
+      font-weight: 500;
+    }
+    
+    .user-role {
+      font-size: 0.8rem;
+      color: var(--text-light);
+    }
+    
+    .btn {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.15s ease-in-out;
+    }
+    
+    .btn-primary {
+      background-color: var(--primary-color);
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+    }
+    
+    .btn-secondary {
+      background-color: var(--secondary-color);
+      color: white;
+    }
+    
+    .btn-secondary:hover {
+      background-color: var(--secondary-dark);
+    }
+    
+    .btn-danger {
+      background-color: var(--danger-color);
+      color: white;
+    }
+    
+    .btn-danger:hover {
+      background-color: var(--danger-dark);
+    }
+    
+    .card {
+      background-color: var(--card-bg);
+      border-radius: 1rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+    
+    .card-title {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      color: var(--primary-color);
+      display: flex;
+      align-items: center;
+    }
+    
+    .card-title i {
+      margin-right: 0.5rem;
+    }
+    
+    .search-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    
+    .form-group {
+      margin-bottom: 1rem;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: #4b5563;
+    }
+    
+    .form-input {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid var(--border-color);
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    }
+    
+    .form-input:focus {
+      border-color: var(--primary-color);
+      outline: 0;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+    }
+    
+    .form-hint {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      margin-top: 0.25rem;
+    }
+    
+    .buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 1.5rem;
+    }
+    
+    .buttons-right {
+      display: flex;
+      gap: 1rem;
+    }
+    
+    .footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 1rem;
+      color: var(--text-light);
+      border-top: 1px solid var(--border-color);
+      font-size: 0.9rem;
+    }
+    
+    .admin-panel {
+      display: flex;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo">
+        <i class="fas fa-database"></i> Система поиска пользователей
+      </div>
+      <div class="user-menu">
+        <div class="user-info">
+          <div class="user-name">{{.Username}}</div>
+          <div class="user-role">{{if .IsSuperAdmin}}Суперадминистратор{{else}}Администратор{{end}}</div>
+        </div>
+        <a href="/logout" class="btn btn-danger">
+          <i class="fas fa-sign-out-alt"></i> Выход
+        </a>
+      </div>
+    </header>
+    
+    <div class="card">
+      <h2 class="card-title">
+        <i class="fas fa-search"></i> Поиск записей в базе
+      </h2>
+      
+      <form action="/search" method="get" class="search-form">
+        <div class="form-group">
+          <label for="first_name">First Name</label>
+          <input type="text" id="first_name" name="first_name" class="form-input" placeholder="например, JOHN">
+          <div class="form-hint">Только латинские буквы, не чувствительно к регистру</div>
+        </div>
+        
+        <div class="form-group">
+          <label for="last_name">Last Name</label>
+          <input type="text" id="last_name" name="last_name" class="form-input" placeholder="например, DOE">
+          <div class="form-hint">Фамилия — латинскими буквами</div>
+        </div>
+        
+        <div class="form-group">
+          <label for="dob">Date of Birth</label>
+          <input type="text" id="dob" name="dob" class="form-input" placeholder="например, 1985-07-15">
+          <div class="form-hint">Формат: YYYY-MM-DD</div>
+        </div>
+        
+        <div class="form-group">
+          <label for="state">State</label>
+          <input type="text" id="state" name="state" class="form-input" placeholder="например, CA">
+          <div class="form-hint">Двухбуквенное обозначение штата</div>
+        </div>
+        
+        <div class="form-group">
+          <label for="city">City</label>
+          <input type="text" id="city" name="city" class="form-input" placeholder="например, LOS ANGELES">
+          <div class="form-hint">Название города</div>
+        </div>
+        
+        <div class="form-group">
+          <label for="address">Address</label>
+          <input type="text" id="address" name="address" class="form-input" placeholder="например, 123 MAIN ST">
+          <div class="form-hint">Улица, номер дома или часть адреса</div>
+        </div>
+        
+        <div class="form-group">
+          <label for="zip">ZIP Code</label>
+          <input type="text" id="zip" name="zip" class="form-input" placeholder="например, 90210">
+          <div class="form-hint">Пятизначный или ZIP+4 (например, 12345-6789)</div>
+        </div>
+        
+        <div class="form-group">
+          <label for="ssn">SSN</label>
+          <input type="text" id="ssn" name="ssn" class="form-input" placeholder="например, 123456789">
+          <div class="form-hint">Только цифры, без тире</div>
+        </div>
+        
+        <div class="form-group" style="grid-column: 1 / -1;">
+          <div class="buttons">
+            <button type="reset" class="btn btn-danger">
+              <i class="fas fa-times"></i> Очистить
+            </button>
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-search"></i> Искать
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+    
+    <div class="admin-panel">
+      <a href="/admin/" class="btn btn-secondary">
+        <i class="fas fa-cog"></i> Админ-панель
+      </a>
+    </div>
+    
+    <footer class="footer">
+      &copy; 2025 Система поиска пользователей | Версия 2.0
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Результаты поиска</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #dbeafe;
+      --secondary-color: #10b981;
+      --secondary-dark: #059669;
+      --danger-color: #ef4444;
+      --danger-dark: #dc2626;
+      --bg-color: #f8fafc;
+      --card-bg: white;
+      --text-color: #333;
+      --text-light: #6b7280;
+      --border-color: #d1d5db;
+      --table-header-bg: #f3f4f6;
+      --table-row-hover: #f9fafb;
+      --table-row-alt: #f8fafc;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+    
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--primary-color);
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+    
+    .logo i {
+      margin-right: 0.5rem;
+    }
+    
+    .card {
+      background-color: var(--card-bg);
+      border-radius: 1rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      overflow-x: auto;
+    }
+    
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    
+    .card-title {
+      font-size: 1.5rem;
+      color: var(--primary-color);
+      display: flex;
+      align-items: center;
+    }
+    
+    .card-title i {
+      margin-right: 0.5rem;
+    }
+    
+    .search-summary {
+      background-color: var(--primary-light);
+      padding: 1rem;
+      border-radius: 0.5rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+    }
+    
+    .search-summary strong {
+      font-weight: 600;
+    }
+    
+    .search-param {
+      display: inline-block;
+      background-color: white;
+      border-radius: 0.25rem;
+      padding: 0.25rem 0.5rem;
+      margin: 0.25rem;
+      border: 1px solid var(--primary-color);
+    }
+    
+    .btn {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.15s ease-in-out;
+    }
+    
+    .btn-primary {
+      background-color: var(--primary-color);
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+    }
+    
+    .btn-secondary {
+      background-color: var(--secondary-color);
+      color: white;
+    }
+    
+    .btn-secondary:hover {
+      background-color: var(--secondary-dark);
+    }
+    
+    .btn-danger {
+      background-color: var(--danger-color);
+      color: white;
+    }
+    
+    .btn-danger:hover {
+      background-color: var(--danger-dark);
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+    
+    th, td {
+      padding: 0.75rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    th {
+      background-color: var(--table-header-bg);
+      font-weight: 600;
+      position: sticky;
+      top: 0;
+    }
+    
+    tr:nth-child(even) {
+      background-color: var(--table-row-alt);
+    }
+    
+    tr:hover {
+      background-color: var(--table-row-hover);
+    }
+    
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 1.5rem;
+    }
+    
+    .page-info {
+      margin: 0 1rem;
+      color: var(--text-light);
+    }
+    
+    .page-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.5rem 1rem;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 0.5rem;
+      color: var(--primary-color);
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.15s ease-in-out;
+    }
+    
+    .page-link:hover {
+      background-color: var(--primary-light);
+    }
+    
+    .page-link i {
+      margin-right: 0.25rem;
+    }
+    
+    .page-link.next i {
+      margin-right: 0;
+      margin-left: 0.25rem;
+    }
+    
+    .page-link.disabled {
+      opacity: 0.5;
+      pointer-events: none;
+      cursor: default;
+    }
+    
+    .buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 2rem;
+    }
+    
+    .no-results {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-light);
+    }
+    
+    .no-results i {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      color: var(--text-light);
+    }
+    
+    .footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 1rem;
+      color: var(--text-light);
+      border-top: 1px solid var(--border-color);
+      font-size: 0.9rem;
+    }
+    
+    /* Стили для формы поиска на странице результатов */
+    .search-form-container {
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 2rem;
+    }
+    
+    .search-form-toggle {
+      color: var(--primary-color);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    
+    .search-form-toggle i {
+      margin-right: 0.5rem;
+      transition: transform 0.3s;
+    }
+    
+    .search-form-toggle.expanded i {
+      transform: rotate(180deg);
+    }
+    
+    .search-form {
+      display: none;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    
+    .search-form.visible {
+      display: grid;
+    }
+    
+    .form-group {
+      margin-bottom: 0.75rem;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: #4b5563;
+    }
+    
+    .form-input {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid var(--border-color);
+      border-radius: 0.5rem;
+      font-size: 0.9rem;
+      transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    }
+    
+    .form-input:focus {
+      border-color: var(--primary-color);
+      outline: 0;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+    }
+    
+    .form-hint {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      margin-top: 0.25rem;
+    }
+    
+    .search-buttons {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: flex-end;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <a href="/" class="logo">
+        <i class="fas fa-database"></i> Система поиска пользователей
+      </a>
+    </header>
+    
+          <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">
+          <i class="fas fa-list"></i> Результаты поиска
+        </h2>
+      </div>
+      
+      <!-- Форма поиска в начале страницы -->
+      <div class="search-form-container">
+        <button type="button" class="search-form-toggle" id="searchFormToggle">
+          <i class="fas fa-chevron-down"></i> Настроить параметры поиска
+        </button>
+        
+        <form action="/search" method="get" class="search-form" id="searchForm">
+          <div class="form-group">
+            <label for="first_name">First Name</label>
+            <input type="text" id="first_name" name="first_name" class="form-input" placeholder="например, JOHN" value="{{.FirstName}}">
+            <div class="form-hint">Только латинские буквы, не чувствительно к регистру</div>
+          </div>
+          
+          <div class="form-group">
+            <label for="last_name">Last Name</label>
+            <input type="text" id="last_name" name="last_name" class="form-input" placeholder="например, DOE" value="{{.LastName}}">
+            <div class="form-hint">Фамилия — латинскими буквами</div>
+          </div>
+          
+          <div class="form-group">
+            <label for="dob">Date of Birth</label>
+            <input type="text" id="dob" name="dob" class="form-input" placeholder="например, 1985-07-15" value="{{.DOB}}">
+            <div class="form-hint">Формат: YYYY-MM-DD</div>
+          </div>
+          
+          <div class="form-group">
+            <label for="state">State</label>
+            <input type="text" id="state" name="state" class="form-input" placeholder="например, CA" value="{{.State}}">
+            <div class="form-hint">Двухбуквенное обозначение штата</div>
+          </div>
+          
+          <div class="form-group">
+            <label for="city">City</label>
+            <input type="text" id="city" name="city" class="form-input" placeholder="например, LOS ANGELES" value="{{.City}}">
+            <div class="form-hint">Название города</div>
+          </div>
+          
+          <div class="form-group">
+            <label for="address">Address</label>
+            <input type="text" id="address" name="address" class="form-input" placeholder="например, 123 MAIN ST" value="{{.Address}}">
+            <div class="form-hint">Улица, номер дома или часть адреса</div>
+          </div>
+          
+          <div class="form-group">
+            <label for="zip">ZIP Code</label>
+            <input type="text" id="zip" name="zip" class="form-input" placeholder="например, 90210" value="{{.ZIP}}">
+            <div class="form-hint">Пятизначный или ZIP+4 (например, 12345-6789)</div>
+          </div>
+          
+          <div class="form-group">
+            <label for="ssn">SSN</label>
+            <input type="text" id="ssn" name="ssn" class="form-input" placeholder="например, 123456789" value="{{.SSN}}">
+            <div class="form-hint">Только цифры, без тире</div>
+          </div>
+          
+          <div class="search-buttons">
+            <button type="reset" class="btn btn-danger">
+              <i class="fas fa-times"></i> Очистить
+            </button>
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-search"></i> Искать
+            </button>
+          </div>
+        </form>
+      </div>
+      
+      <!-- Результаты поиска -->
+      <div class="search-summary">
+        <strong>Параметры поиска:</strong>
+        {{if .FirstName}}<span class="search-param">Имя: {{.FirstName}}</span>{{end}}
+        {{if .LastName}}<span class="search-param">Фамилия: {{.LastName}}</span>{{end}}
+        {{if .State}}<span class="search-param">Штат: {{.State}}</span>{{end}}
+        {{if .City}}<span class="search-param">Город: {{.City}}</span>{{end}}
+        {{if .Address}}<span class="search-param">Адрес: {{.Address}}</span>{{end}}
+        {{if .ZIP}}<span class="search-param">ZIP: {{.ZIP}}</span>{{end}}
+        {{if .SSN}}<span class="search-param">SSN: {{.SSN}}</span>{{end}}
+        {{if .DOB}}<span class="search-param">Дата рождения: {{.DOB}}</span>{{end}}
+      </div>
+      
+      {{if .NoResults}}
+        <div class="no-results">
+          <i class="fas fa-search"></i>
+          <h3>Нет результатов</h3>
+          <p>По вашему запросу не найдено ни одной записи. Попробуйте изменить параметры поиска.</p>
+        </div>
+      {{else}}
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>State</th>
+                <th>City</th>
+                <th>Address</th>
+                <th>ZIP</th>
+                <th>SSN</th>
+                <th>DOB</th>
+              </tr>
+            </thead>
+            <tbody>
+              {{range .Rows}}
+              <tr>
+                <td>{{.First}}</td>
+                <td>{{.Last}}</td>
+                <td>{{.State}}</td>
+                <td>{{.City}}</td>
+                <td>{{.Address}}</td>
+                <td>{{.ZIP}}</td>
+                <td>{{.SSN}}</td>
+                <td>{{.DOB}}</td>
+              </tr>
+              {{end}}
+            </tbody>
+          </table>
+        </div>
+        
+        <div class="pagination">
+          {{if .HasPrev}}
+            <a href="/search?page={{.PrevPage}}{{.QueryString}}" class="page-link">
+              <i class="fas fa-chevron-left"></i> Предыдущая
+            </a>
+          {{else}}
+            <span class="page-link disabled">
+              <i class="fas fa-chevron-left"></i> Предыдущая
+            </span>
+          {{end}}
+          
+          <div class="page-info">
+            Страница {{.Page}} из {{.TotalPages}}
+          </div>
+          
+          {{if .HasNext}}
+            <a href="/search?page={{.NextPage}}{{.QueryString}}" class="page-link next">
+              Следующая <i class="fas fa-chevron-right"></i>
+            </a>
+          {{else}}
+            <span class="page-link next disabled">
+              Следующая <i class="fas fa-chevron-right"></i>
+            </span>
+          {{end}}
+        </div>
+      {{end}}
+      
+      <div class="buttons">
+        <a href="/" class="btn btn-secondary">
+          <i class="fas fa-arrow-left"></i> Вернуться на главную
+        </a>
+      </div>
+    </div>
+    
+    <footer class="footer">
+      &copy; 2025 Система поиска пользователей | Версия 2.0
+    </footer>
+  </div>
+  
+  <script>
+    // Скрипт для раскрытия/скрытия формы поиска
+    document.addEventListener('DOMContentLoaded', function() {
+      const searchFormToggle = document.getElementById('searchFormToggle');
+      const searchForm = document.getElementById('searchForm');
+      
+      // Показываем форму сразу, если есть ошибки или нет результатов
+      if ({{.NoResults}}) {
+        searchForm.classList.add('visible');
+        searchFormToggle.classList.add('expanded');
+      }
+      
+      searchFormToggle.addEventListener('click', function() {
+        searchForm.classList.toggle('visible');
+        this.classList.toggle('expanded');
+      });
+      
+      // Сбрасываем форму при нажатии на кнопку очистки
+      const resetButton = document.querySelector('button[type="reset"]');
+      if (resetButton) {
+        resetButton.addEventListener('click', function(e) {
+          e.preventDefault();
+          const inputs = searchForm.querySelectorAll('input');
+          inputs.forEach(input => input.value = '');
+        });
+      }
+    });
+  </script>
+</body>
+</html>
